@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as operations from "../operations/index.js";
 import { WistiaError } from "./wistiaerror.js";
 
@@ -153,19 +154,22 @@ export const DeleteMediaExtendedAudioDescriptionsIdInternalServerError$inboundSc
     DeleteMediaExtendedAudioDescriptionsIdInternalServerError,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    error: z.string().optional(),
-    request$: z.instanceof(Request),
-    response$: z.instanceof(Response),
-    body$: z.string(),
-  })
-    .transform((v) => {
-      return new DeleteMediaExtendedAudioDescriptionsIdInternalServerError(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
-      });
-    });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      error: z.string().optional(),
+      request$: z.instanceof(Request),
+      response$: z.instanceof(Response),
+      body$: z.string(),
+    })
+      .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
+        return new DeleteMediaExtendedAudioDescriptionsIdInternalServerError(
+          data,
+          { request: request$, response: response$, body: body$ },
+        );
+      })
+  );
 
 /** @internal */
 export const DeleteMediaExtendedAudioDescriptionsIdNotFoundError$inboundSchema:
@@ -173,19 +177,23 @@ export const DeleteMediaExtendedAudioDescriptionsIdNotFoundError$inboundSchema:
     DeleteMediaExtendedAudioDescriptionsIdNotFoundError,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    error: z.string().optional(),
-    request$: z.instanceof(Request),
-    response$: z.instanceof(Response),
-    body$: z.string(),
-  })
-    .transform((v) => {
-      return new DeleteMediaExtendedAudioDescriptionsIdNotFoundError(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
-      });
-    });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      error: z.string().optional(),
+      request$: z.instanceof(Request),
+      response$: z.instanceof(Response),
+      body$: z.string(),
+    })
+      .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
+        return new DeleteMediaExtendedAudioDescriptionsIdNotFoundError(data, {
+          request: request$,
+          response: response$,
+          body: body$,
+        });
+      })
+  );
 
 /** @internal */
 export const DeleteMediaExtendedAudioDescriptionsIdForbiddenError$inboundSchema:
@@ -193,19 +201,23 @@ export const DeleteMediaExtendedAudioDescriptionsIdForbiddenError$inboundSchema:
     DeleteMediaExtendedAudioDescriptionsIdForbiddenError,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    error: z.string().optional(),
-    request$: z.instanceof(Request),
-    response$: z.instanceof(Response),
-    body$: z.string(),
-  })
-    .transform((v) => {
-      return new DeleteMediaExtendedAudioDescriptionsIdForbiddenError(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
-      });
-    });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      error: z.string().optional(),
+      request$: z.instanceof(Request),
+      response$: z.instanceof(Response),
+      body$: z.string(),
+    })
+      .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
+        return new DeleteMediaExtendedAudioDescriptionsIdForbiddenError(data, {
+          request: request$,
+          response: response$,
+          body: body$,
+        });
+      })
+  );
 
 /** @internal */
 export const DeleteMediaExtendedAudioDescriptionsIdUnauthorizedError$inboundSchema:
@@ -213,18 +225,21 @@ export const DeleteMediaExtendedAudioDescriptionsIdUnauthorizedError$inboundSche
     DeleteMediaExtendedAudioDescriptionsIdUnauthorizedError,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    code: operations.DeleteMediaExtendedAudioDescriptionsIdCode$inboundSchema
-      .optional(),
-    error: z.string().optional(),
-    request$: z.instanceof(Request),
-    response$: z.instanceof(Response),
-    body$: z.string(),
-  })
-    .transform((v) => {
-      return new DeleteMediaExtendedAudioDescriptionsIdUnauthorizedError(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
-      });
-    });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      code: operations.DeleteMediaExtendedAudioDescriptionsIdCode$inboundSchema
+        .optional(),
+      error: z.string().optional(),
+      request$: z.instanceof(Request),
+      response$: z.instanceof(Response),
+      body$: z.string(),
+    })
+      .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
+        return new DeleteMediaExtendedAudioDescriptionsIdUnauthorizedError(
+          data,
+          { request: request$, response: response$, body: body$ },
+        );
+      })
+  );
