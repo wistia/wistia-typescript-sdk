@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as operations from "../operations/index.js";
 import { WistiaError } from "./wistiaerror.js";
 
@@ -74,6 +75,39 @@ export class DeleteFoldersFolderIdSubfoldersSubfolderIdNotFoundError
 }
 
 /**
+ * Forbidden, token is valid but account does not have access to feature
+ */
+export type DeleteFoldersFolderIdSubfoldersSubfolderIdForbiddenErrorData = {
+  error?: string | undefined;
+};
+
+/**
+ * Forbidden, token is valid but account does not have access to feature
+ */
+export class DeleteFoldersFolderIdSubfoldersSubfolderIdForbiddenError
+  extends WistiaError
+{
+  error?: string | undefined;
+
+  /** The original data that was passed to this error instance. */
+  data$: DeleteFoldersFolderIdSubfoldersSubfolderIdForbiddenErrorData;
+
+  constructor(
+    err: DeleteFoldersFolderIdSubfoldersSubfolderIdForbiddenErrorData,
+    httpMeta: { response: Response; request: Request; body: string },
+  ) {
+    const message = "message" in err && typeof err.message === "string"
+      ? err.message
+      : `API error occurred: ${JSON.stringify(err)}`;
+    super(message, httpMeta);
+    this.data$ = err;
+    if (err.error != null) this.error = err.error;
+
+    this.name = "DeleteFoldersFolderIdSubfoldersSubfolderIdForbiddenError";
+  }
+}
+
+/**
  * Unauthorized, invalid or missing token
  */
 export type DeleteFoldersFolderIdSubfoldersSubfolderIdUnauthorizedErrorData = {
@@ -121,18 +155,22 @@ export const DeleteFoldersFolderIdSubfoldersSubfolderIdInternalServerError$inbou
     DeleteFoldersFolderIdSubfoldersSubfolderIdInternalServerError,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    error: z.string().optional(),
-    request$: z.instanceof(Request),
-    response$: z.instanceof(Response),
-    body$: z.string(),
-  })
-    .transform((v) => {
-      return new DeleteFoldersFolderIdSubfoldersSubfolderIdInternalServerError(
-        v,
-        { request: v.request$, response: v.response$, body: v.body$ },
-      );
-    });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      error: z.string().optional(),
+      request$: z.instanceof(Request),
+      response$: z.instanceof(Response),
+      body$: z.string(),
+    })
+      .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
+        return new DeleteFoldersFolderIdSubfoldersSubfolderIdInternalServerError(
+          data,
+          { request: request$, response: response$, body: body$ },
+        );
+      })
+  );
 
 /** @internal */
 export const DeleteFoldersFolderIdSubfoldersSubfolderIdNotFoundError$inboundSchema:
@@ -140,19 +178,45 @@ export const DeleteFoldersFolderIdSubfoldersSubfolderIdNotFoundError$inboundSche
     DeleteFoldersFolderIdSubfoldersSubfolderIdNotFoundError,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    error: z.string().optional(),
-    request$: z.instanceof(Request),
-    response$: z.instanceof(Response),
-    body$: z.string(),
-  })
-    .transform((v) => {
-      return new DeleteFoldersFolderIdSubfoldersSubfolderIdNotFoundError(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
-      });
-    });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      error: z.string().optional(),
+      request$: z.instanceof(Request),
+      response$: z.instanceof(Response),
+      body$: z.string(),
+    })
+      .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
+        return new DeleteFoldersFolderIdSubfoldersSubfolderIdNotFoundError(
+          data,
+          { request: request$, response: response$, body: body$ },
+        );
+      })
+  );
+
+/** @internal */
+export const DeleteFoldersFolderIdSubfoldersSubfolderIdForbiddenError$inboundSchema:
+  z.ZodType<
+    DeleteFoldersFolderIdSubfoldersSubfolderIdForbiddenError,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      error: z.string().optional(),
+      request$: z.instanceof(Request),
+      response$: z.instanceof(Response),
+      body$: z.string(),
+    })
+      .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
+        return new DeleteFoldersFolderIdSubfoldersSubfolderIdForbiddenError(
+          data,
+          { request: request$, response: response$, body: body$ },
+        );
+      })
+  );
 
 /** @internal */
 export const DeleteFoldersFolderIdSubfoldersSubfolderIdUnauthorizedError$inboundSchema:
@@ -160,17 +224,22 @@ export const DeleteFoldersFolderIdSubfoldersSubfolderIdUnauthorizedError$inbound
     DeleteFoldersFolderIdSubfoldersSubfolderIdUnauthorizedError,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    code: operations
-      .DeleteFoldersFolderIdSubfoldersSubfolderIdCode$inboundSchema.optional(),
-    error: z.string().optional(),
-    request$: z.instanceof(Request),
-    response$: z.instanceof(Response),
-    body$: z.string(),
-  })
-    .transform((v) => {
-      return new DeleteFoldersFolderIdSubfoldersSubfolderIdUnauthorizedError(
-        v,
-        { request: v.request$, response: v.response$, body: v.body$ },
-      );
-    });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      code: operations
+        .DeleteFoldersFolderIdSubfoldersSubfolderIdCode$inboundSchema
+        .optional(),
+      error: z.string().optional(),
+      request$: z.instanceof(Request),
+      response$: z.instanceof(Response),
+      body$: z.string(),
+    })
+      .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
+        return new DeleteFoldersFolderIdSubfoldersSubfolderIdUnauthorizedError(
+          data,
+          { request: request$, response: response$, body: body$ },
+        );
+      })
+  );
