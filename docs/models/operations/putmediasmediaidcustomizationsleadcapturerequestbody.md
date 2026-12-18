@@ -2,8 +2,9 @@
 
 Configure viewer email collection for a video using a single provider
 discriminator. Choose a provider, whether it is enabled, and provider-specific
-settings. Which settings apply depends on the provider (e.g. a Wistia Form
-uses hashedId; CRM providers reference an external form).
+settings. Which settings apply depends on the provider. A Wistia Form is
+always the video's own form, which is created when the provider is first
+enabled; CRM providers reference an external form.
 
 
 ## Example Usage
