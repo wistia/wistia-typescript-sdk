@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as operations from "../operations/index.js";
 import { WistiaError } from "./wistiaerror.js";
 
@@ -99,18 +100,22 @@ export const GetChannelsChannelHashedIdChannelEpisodesChannelEpisodeIdInternalSe
     GetChannelsChannelHashedIdChannelEpisodesChannelEpisodeIdInternalServerError,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    error: z.string().optional(),
-    request$: z.instanceof(Request),
-    response$: z.instanceof(Response),
-    body$: z.string(),
-  })
-    .transform((v) => {
-      return new GetChannelsChannelHashedIdChannelEpisodesChannelEpisodeIdInternalServerError(
-        v,
-        { request: v.request$, response: v.response$, body: v.body$ },
-      );
-    });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      error: z.string().optional(),
+      request$: z.instanceof(Request),
+      response$: z.instanceof(Response),
+      body$: z.string(),
+    })
+      .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
+        return new GetChannelsChannelHashedIdChannelEpisodesChannelEpisodeIdInternalServerError(
+          data,
+          { request: request$, response: response$, body: body$ },
+        );
+      })
+  );
 
 /** @internal */
 export const GetChannelsChannelHashedIdChannelEpisodesChannelEpisodeIdUnauthorizedError$inboundSchema:
@@ -118,18 +123,22 @@ export const GetChannelsChannelHashedIdChannelEpisodesChannelEpisodeIdUnauthoriz
     GetChannelsChannelHashedIdChannelEpisodesChannelEpisodeIdUnauthorizedError,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    code: operations
-      .GetChannelsChannelHashedIdChannelEpisodesChannelEpisodeIdCode$inboundSchema
-      .optional(),
-    error: z.string().optional(),
-    request$: z.instanceof(Request),
-    response$: z.instanceof(Response),
-    body$: z.string(),
-  })
-    .transform((v) => {
-      return new GetChannelsChannelHashedIdChannelEpisodesChannelEpisodeIdUnauthorizedError(
-        v,
-        { request: v.request$, response: v.response$, body: v.body$ },
-      );
-    });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      code: operations
+        .GetChannelsChannelHashedIdChannelEpisodesChannelEpisodeIdCode$inboundSchema
+        .optional(),
+      error: z.string().optional(),
+      request$: z.instanceof(Request),
+      response$: z.instanceof(Response),
+      body$: z.string(),
+    })
+      .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
+        return new GetChannelsChannelHashedIdChannelEpisodesChannelEpisodeIdUnauthorizedError(
+          data,
+          { request: request$, response: response$, body: body$ },
+        );
+      })
+  );

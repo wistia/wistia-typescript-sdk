@@ -191,3 +191,13 @@ Based on:
 - [typescript v2026.7.0] .
 ### Releases
 - [NPM v2026.7.0] https://www.npmjs.com/package/@wistia/wistia-api-client/v/2026.7.0 - .
+
+## 2026-12-22 16:14:34
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.8 (2.973.9) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [typescript v2026.7.1] .
+### Releases
+- [NPM v2026.7.1] https://www.npmjs.com/package/@wistia/wistia-api-client/v/2026.7.1 - .
