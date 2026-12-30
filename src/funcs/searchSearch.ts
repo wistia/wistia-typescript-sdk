@@ -34,6 +34,20 @@ import { Result } from "../types/fp.js";
  * Also searches through video transcripts, so media results may include transcript matches with
  * timestamps when the query matches spoken content.
  *
+ * > 📝 Note
+ * >
+ * > Search results are not deterministic, and their order is not guaranteed. The same `q`
+ * > can return additional records, or the same records in a different order, so don't depend
+ * > on the first result, a particular number of results, or an exact ordering.
+ * >
+ * > An open-ended `q` can match a lot of records. If you need exact matches, upgrade to
+ * > API version 2026-11 or later and pass `exact_match=true` to match `query` as an exact
+ * > phrase. That search takes `query` in place of `q`, returns one list in `content`, and
+ * > adds filters, sorting, and paging.
+ * >
+ * > If you already know a record's hashed ID, use Show Media or Show Folder instead of
+ * > searching for it.
+ *
  * ## Requires api token with one of the following permissions
  * ```
  * Read all data
