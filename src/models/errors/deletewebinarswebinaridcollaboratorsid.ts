@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as operations from "../operations/index.js";
 import { WistiaError } from "./wistiaerror.js";
 
@@ -120,19 +121,22 @@ export const DeleteWebinarsWebinarIdCollaboratorsIdInternalServerError$inboundSc
     DeleteWebinarsWebinarIdCollaboratorsIdInternalServerError,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    error: z.string().optional(),
-    request$: z.instanceof(Request),
-    response$: z.instanceof(Response),
-    body$: z.string(),
-  })
-    .transform((v) => {
-      return new DeleteWebinarsWebinarIdCollaboratorsIdInternalServerError(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
-      });
-    });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      error: z.string().optional(),
+      request$: z.instanceof(Request),
+      response$: z.instanceof(Response),
+      body$: z.string(),
+    })
+      .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
+        return new DeleteWebinarsWebinarIdCollaboratorsIdInternalServerError(
+          data,
+          { request: request$, response: response$, body: body$ },
+        );
+      })
+  );
 
 /** @internal */
 export const DeleteWebinarsWebinarIdCollaboratorsIdNotFoundError$inboundSchema:
@@ -140,19 +144,23 @@ export const DeleteWebinarsWebinarIdCollaboratorsIdNotFoundError$inboundSchema:
     DeleteWebinarsWebinarIdCollaboratorsIdNotFoundError,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    error: z.string().optional(),
-    request$: z.instanceof(Request),
-    response$: z.instanceof(Response),
-    body$: z.string(),
-  })
-    .transform((v) => {
-      return new DeleteWebinarsWebinarIdCollaboratorsIdNotFoundError(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
-      });
-    });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      error: z.string().optional(),
+      request$: z.instanceof(Request),
+      response$: z.instanceof(Response),
+      body$: z.string(),
+    })
+      .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
+        return new DeleteWebinarsWebinarIdCollaboratorsIdNotFoundError(data, {
+          request: request$,
+          response: response$,
+          body: body$,
+        });
+      })
+  );
 
 /** @internal */
 export const DeleteWebinarsWebinarIdCollaboratorsIdUnauthorizedError$inboundSchema:
@@ -160,18 +168,21 @@ export const DeleteWebinarsWebinarIdCollaboratorsIdUnauthorizedError$inboundSche
     DeleteWebinarsWebinarIdCollaboratorsIdUnauthorizedError,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    code: operations.DeleteWebinarsWebinarIdCollaboratorsIdCode$inboundSchema
-      .optional(),
-    error: z.string().optional(),
-    request$: z.instanceof(Request),
-    response$: z.instanceof(Response),
-    body$: z.string(),
-  })
-    .transform((v) => {
-      return new DeleteWebinarsWebinarIdCollaboratorsIdUnauthorizedError(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
-      });
-    });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      code: operations.DeleteWebinarsWebinarIdCollaboratorsIdCode$inboundSchema
+        .optional(),
+      error: z.string().optional(),
+      request$: z.instanceof(Request),
+      response$: z.instanceof(Response),
+      body$: z.string(),
+    })
+      .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
+        return new DeleteWebinarsWebinarIdCollaboratorsIdUnauthorizedError(
+          data,
+          { request: request$, response: response$, body: body$ },
+        );
+      })
+  );
